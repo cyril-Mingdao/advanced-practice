@@ -89,6 +89,35 @@ button,input,select,textarea{font-family:inherit}
   .topbar .stat{order:5;flex:1 1 100%;justify-content:flex-end;margin-top:-4px}
 }
 @media (orientation:portrait) and (min-width:600px){.opts.m2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px) and (orientation:portrait){
+  .g-wrap{padding:10px;gap:10px}.steps{gap:10px}
+  .step,.panel{padding:10px 12px;border-radius:14px}
+  .step h3,.panel h3{margin-bottom:8px;font-size:16px}
+  .panel{gap:10px}
+  .opts.m2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts{gap:8px}
+  .opt{min-height:48px;padding:6px 8px;gap:8px;font-size:15px;white-space:normal;line-height:1.25}
+  .opt .ic{width:28px;height:28px;font-size:13px}
+  .opt .tx small{font-size:11px;margin-top:2px}
+  .opts.n{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))}
+  .opts.n .opt{min-height:42px}
+  .opt.sel::after,.opt.selected::after{width:20px;height:20px;font-size:12px;top:-7px;right:-7px}
+  .sum{padding:8px 12px;line-height:1.6;font-size:14px}
+  .startbtn{padding:12px 10px;font-size:20px}
+  .tip{font-size:12px;line-height:1.5}
+}
+@media (max-width:640px) and (orientation:portrait) and (max-height:760px){
+  .topbar{padding:6px 10px}
+  .g-wrap{padding:8px;gap:8px}.steps{gap:8px}.step,.panel{padding:8px 10px}.panel{gap:8px}
+  .opts{gap:6px}
+  .opts.n{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+  .opt .tx small{display:none}
+  .opt{min-height:40px}.opts.n .opt{min-height:36px}
+  .step h3,.panel h3{margin-bottom:6px}
+  .sum{line-height:1.45}
+  .startbtn{padding:10px}
+  .tip{font-size:11px;line-height:1.45}
+}
 @media (max-height:520px) and (orientation:landscape){.opt{min-height:44px;font-size:17px}.tip{display:none}.g-wrap{padding:8px;grid-template-columns:minmax(0,1fr) 230px}
   .opts.m2{grid-template-columns:repeat(2,minmax(0,1fr))}.step h3,.panel h3{margin-bottom:8px}}
 
@@ -98,7 +127,7 @@ button,input,select,textarea{font-family:inherit}
 .result-score{font-size:clamp(28px,4vw,64px);font-weight:900;color:var(--yellow)}
 #result-screen .startbtn{width:auto;padding:14px 40px}
 #game-screen{display:none;flex:1 1 auto;min-height:0;flex-direction:row;gap:clamp(10px,1.4vw,24px);padding:clamp(10px,1.4vw,24px)}
-.options-area{width:38%;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:0}
+.options-area{flex:0 0 38%;width:38%;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:0}
 .option-card{flex:1 1 0;min-height:0;display:flex;align-items:center;padding:0 16px;background:var(--white);color:var(--black);border:3px solid var(--white);
   border-radius:14px;box-shadow:0 4px 0 #888;cursor:pointer;font-size:clamp(1.4rem,3.6vh,2.8rem);font-weight:700;transition:transform .1s}
 .option-card:hover{border-color:var(--yellow)}
@@ -116,6 +145,7 @@ button,input,select,textarea{font-family:inherit}
 @media (max-width:768px) and (orientation:portrait){
   #game-screen{flex-direction:column-reverse}
   .options-area{width:100%;height:55%;flex:none}
+  #game-screen .options-area{flex:none}
   .question-area{height:45%;flex:none}
   .option-card{font-size:clamp(1.1rem,2.8vh,1.8rem)}
   .question-text{font-size:clamp(1.15rem,3.6vh,2.6rem)}
@@ -622,6 +652,50 @@ function mdSetMode(label) { var s = document.getElementById('sum-mode'); if (s) 
         document.getElementById('menu-screen').style.display = 'flex';
     }
 
+</script>
+
+<script>
+/* 內容自動縮字：溢出時把指定元素的字級等比縮小（最小 min 倍），直到容器放得下 — © 2026 詹宗龍（臺中明道中學） */
+function fitShrink(els, over, min) {
+  els = els.filter(Boolean);
+  els.forEach(function (e) {
+    if (e.dataset.fo === undefined) return;
+    if (e.dataset.fo) e.style.setProperty('font-size', e.dataset.fo, e.dataset.fp); else e.style.removeProperty('font-size');
+    delete e.dataset.fo; delete e.dataset.fp;
+  });
+  if (!over()) return 1;
+  var base = els.map(function (e) {
+    e.dataset.fo = e.style.getPropertyValue('font-size'); e.dataset.fp = e.style.getPropertyPriority('font-size');
+    return parseFloat(getComputedStyle(e).fontSize);
+  });
+  var k = 1;
+  while (over() && k > (min || 0.5)) {
+    k -= 0.05;
+    els.forEach(function (e, i) { e.style.setProperty('font-size', (base[i] * k).toFixed(1) + 'px', 'important'); });
+  }
+  return k;
+}
+</script>
+
+<script>
+/* 閱讀頁：題目與四個選項不溢出 — © 2026 詹宗龍（臺中明道中學） */
+(function () {
+  function fitRead() {
+    var gs = document.getElementById('game-screen');
+    if (!gs || gs.style.display === 'none') return;
+    var q = document.getElementById('question-text');
+    fitShrink([q], function () { return q.scrollHeight > q.clientHeight + 1; }, 0.45);
+    document.querySelectorAll('.option-text').forEach(function (t) {
+      fitShrink([t], function () { return t.scrollHeight > t.clientHeight + parseFloat(getComputedStyle(t).fontSize) * 0.4 || t.scrollWidth > t.clientWidth + 1; }, 0.45);
+    });
+  }
+  var _r = renderQuestion;
+  renderQuestion = function () { var x = _r.apply(this, arguments); fitRead(); return x; };
+  window.addEventListener('resize', function () { requestAnimationFrame(fitRead); });
+  document.addEventListener('fullscreenchange', function () { setTimeout(fitRead, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitRead);
+  window.fitRead = fitRead;
+})();
 </script>
 </body>
 </html>
