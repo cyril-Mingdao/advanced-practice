@@ -25,31 +25,41 @@
 html,body{margin:0}
 body{background:var(--black);color:var(--white);font-family:"TauhuSite",'tauhu-oo',"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.5}
 .wrap{width:100%;max-width:none;margin:0;padding:clamp(10px,1.4vw,28px)}
-header.top{position:relative;overflow:hidden;text-align:center;padding:clamp(16px,2.4vw,34px) 14px clamp(14px,2vw,28px);border-radius:16px;
-  background:linear-gradient(115deg,transparent 0 58%,rgba(255,255,255,.05) 58% 72%,transparent 72%),linear-gradient(245deg,transparent 0 70%,rgba(255,212,0,.08) 70% 82%,transparent 82%),var(--gray);
-  border:1px solid #3a3a3a;box-shadow:inset 0 -4px 0 var(--yellow)}
-header.top h1{margin:0;font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.15;letter-spacing:.12em}
-header.top .roma{display:block;margin-top:4px;color:var(--yellow);font-weight:700;font-size:clamp(15px,2.2vw,22px)}
-header.top p{margin:10px auto 0;max-width:46em;color:var(--light);font-size:clamp(14px,1.6vw,17px);text-wrap:balance}
+/* 標題列與功能磚（v17，2026-12-24）：黃底 GPT 插圖，與首頁、工具總頁同風格 */
+header.top{display:flex;align-items:center;gap:clamp(10px,1.2vw,22px);padding-bottom:10px;border-bottom:4px solid var(--yellow)}
+.pic{flex:none;display:block;aspect-ratio:1;border-radius:12px;background:var(--yellow);overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+header.top .pic{width:clamp(56px,6.4vw,112px)}
+header.top h1{margin:0;font-size:clamp(25px,3.3vw,60px);font-weight:900;line-height:1.2;white-space:nowrap}
+header.top h1 .hl{color:var(--yellow)}
+header.top .roma{display:block;margin-top:2px;color:var(--yellow);font-weight:700;font-size:clamp(14px,1.5vw,28px);white-space:nowrap}
+header.top p{margin:0 0 0 auto;color:#ccc;font-size:clamp(14px,1.25vw,24px);line-height:1.5;text-align:right}
 .ph{display:inline-block}
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.3vw,24px);margin-top:clamp(12px,1.3vw,24px)}
-.cat{background:var(--gray);border:1px solid #3a3a3a;border-radius:16px;padding:clamp(14px,1.4vw,26px);display:flex;flex-direction:column;gap:12px}
-.cat h2{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(20px,2vw,30px);font-weight:900}
-.cat h2 .ic{flex:none;width:clamp(42px,3.4vw,60px);height:clamp(42px,3.4vw,60px);border-radius:50%;background:var(--black);border:3px solid var(--yellow);display:grid;place-items:center}
-.cat h2 .ic svg{width:58%;height:58%;fill:none;stroke:var(--yellow);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.4vw,28px);margin-top:clamp(12px,1.3vw,24px)}
+.cat{display:flex;flex-direction:column;gap:clamp(8px,.8vw,14px)}
+.cat h2{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(20px,2vw,36px);font-weight:900;line-height:1.2}
+.cat h2 .pic{width:clamp(46px,3.9vw,72px);border-radius:10px}
 .cat h2 .n{margin-left:auto;color:var(--muted);font-size:.55em;font-weight:400}
 .badge-row{margin:-2px 0 2px}.badge .ph{display:inline-block}.badge{display:inline-block;background:var(--yellow);color:var(--black);font-size:clamp(13px,1.15vw,18px);font-weight:900;padding:4px 14px;border-radius:999px;line-height:1.4}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(200px,15vw,320px),1fr));gap:clamp(8px,.9vw,16px)}
-a.card{position:relative;display:flex;flex-direction:column;gap:4px;min-height:84px;padding:12px 40px 12px 22px;border-radius:14px;background:var(--white);color:var(--black);
-  text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;overflow:hidden}
-a.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--yellow)}
-a.card .t{font-size:clamp(18px,1.45vw,28px);font-weight:900;line-height:1.3}
-a.card .s{font-size:clamp(13px,.95vw,18px);color:#555}
-a.card .go{position:absolute;right:14px;bottom:10px;font-size:22px;opacity:.25}
-a.card:hover,a.card:focus-visible{transform:translateY(-4px);background:var(--yellow);box-shadow:0 10px 22px rgba(0,0,0,.45);outline:none}
+#speak{grid-column:1/-1}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(250px,24vw,480px),1fr));gap:clamp(8px,.9vw,16px)}
+#speak .list{grid-template-columns:repeat(3,minmax(0,1fr))}
+a.card{display:flex;align-items:stretch;min-height:clamp(84px,7.4vw,160px);border-radius:12px;background:var(--white);color:var(--black);overflow:hidden;
+  text-decoration:none;outline:3px solid transparent;transition:background .15s,outline-color .15s}
+a.card .art{position:relative;flex:none;width:clamp(84px,7.4vw,160px);background:var(--yellow);overflow:hidden}
+a.card .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .18s}
+a.card .body{flex:1;min-width:0;align-self:center;padding:8px clamp(8px,1vw,22px)}
+a.card .t{display:block;font-size:clamp(18px,1.6vw,34px);font-weight:900;line-height:1.3}
+a.card .s{display:block;font-size:clamp(13px,1vw,20px);line-height:1.4;color:#555}
+a.card .go{flex:none;align-self:center;width:1.9em;height:1.9em;margin-right:clamp(10px,.9vw,20px);border-radius:50%;background:var(--black);color:var(--yellow);font-size:clamp(15px,1.15vw,25px);display:grid;place-items:center}
+a.card .go::before{content:"";width:.55em;height:.55em;margin-left:-.18em;border:solid currentColor;border-width:.17em .17em 0 0;transform:rotate(45deg)}
+a.card:hover,a.card:focus-visible{background:var(--yellow);outline-color:var(--yellow)}
+a.card:focus-visible{outline-color:var(--white)}
+a.card:hover .art img{transform:scale(1.07)}
 a.card:hover .s{color:#333}
-.soon{display:flex;align-items:center;justify-content:center;min-height:84px;border:2px dashed #555;border-radius:14px;color:#888;font-size:clamp(18px,1.5vw,28px);font-weight:900;letter-spacing:.08em}
+.soon{display:flex;align-items:center;justify-content:center;min-height:clamp(84px,7.4vw,160px);border:2px dashed #555;border-radius:12px;color:#999;font-size:clamp(18px,1.5vw,28px);font-weight:900;letter-spacing:.08em}
 .ime{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border-left:5px solid var(--yellow)}
+.ime .pic{width:clamp(40px,3.2vw,60px);border-radius:8px}
 .ime .lb{font-weight:900;color:var(--yellow);margin-right:4px;font-size:clamp(14px,1vw,19px)}
 .ime a{border:2px solid var(--white);color:var(--white);text-decoration:none;font-weight:700;font-size:clamp(13px,.95vw,17px);padding:4px 14px;border-radius:999px;transition:background .15s,color .15s}
 .ime a:hover{background:var(--white);color:var(--black)}
@@ -58,47 +68,50 @@ footer{margin-top:22px;padding:14px 12px 4px;border-top:2px solid var(--yellow);
 .links a{color:var(--white);font-size:clamp(15px,1vw,19px);font-weight:700;text-decoration:none;border-bottom:2px solid transparent}
 .links a:hover{color:var(--yellow);border-bottom-color:var(--yellow)}
 .counter{display:block;margin:8px auto 0;height:30px}
-@media (max-width:900px){.cats{grid-template-columns:1fr}}
-@media (max-width:520px){.list{grid-template-columns:1fr}a.card{min-height:70px}}
+#read{order:1}#listen{order:2}#spell{order:3;grid-column:1/-1}
+@media (max-width:900px){.cats{grid-template-columns:minmax(0,1fr)}#speak .list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){header.top p{display:none}}
+@media (max-width:600px){#speak .list,.list{grid-template-columns:minmax(0,1fr)}a.card{min-height:72px}a.card .art{width:72px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>進階練習</h1>
-    <span class="roma">tsìn-kai liān-si̍p</span>
+    <span class="pic"><img src="img/head.webp" alt=""></span>
+    <div><h1><span class="hl">進階</span>練習</h1>
+    <span class="roma">tsìn-kai liān-si̍p</span></div>
     <p><span class="ph">口說、閱讀、聽力、拼寫，</span><span class="ph">用教育部辭典佮認證題庫</span><span class="ph">挑戰台語進階能力。</span></p>
   </header>
   <div class="cats">
   <section class="cat" id="speak">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span>口說練習<span class="n">6 組・1186 則</span></h2>
+    <h2><span class="pic"><img src="img/speak.webp" alt=""></span>口說練習<span class="n">6 組・1186 則</span></h2>
     <div class="list">
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/proverb-1.html" target="_blank" rel="noopener"><span class="t">教育部俗諺語1</span><span class="s">序號 001–200・200 則</span><span class="go">→</span></a>
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/proverb-2.html" target="_blank" rel="noopener"><span class="t">教育部俗諺語2</span><span class="s">序號 201–388・188 則</span><span class="go">→</span></a>
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/new-202404.html" target="_blank" rel="noopener"><span class="t">202404新增詞條</span><span class="s">2024年4月・300 則</span><span class="go">→</span></a>
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/new-202505.html" target="_blank" rel="noopener"><span class="t">202505新增詞條</span><span class="s">2025年5月・299 則</span><span class="go">→</span></a>
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/new-202604.html" target="_blank" rel="noopener"><span class="t">202604新增詞條</span><span class="s">2026年4月・159 則</span><span class="go">→</span></a>
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/proverb-202604.html" target="_blank" rel="noopener"><span class="t">202604新增俗諺</span><span class="s">2026年4月・40 則</span><span class="go">→</span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/proverb-1.html" target="_blank" rel="noopener"><span class="art"><img src="img/proverb.webp" alt=""></span><span class="body"><span class="t">教育部俗諺語1</span><span class="s">序號 001–200・200 則</span></span><span class="go"></span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/proverb-2.html" target="_blank" rel="noopener"><span class="art"><img src="img/proverb.webp" alt=""></span><span class="body"><span class="t">教育部俗諺語2</span><span class="s">序號 201–388・188 則</span></span><span class="go"></span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/new-202404.html" target="_blank" rel="noopener"><span class="art"><img src="img/dict.webp" alt=""></span><span class="body"><span class="t">202404新增詞條</span><span class="s">2024年4月・300 則</span></span><span class="go"></span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/new-202505.html" target="_blank" rel="noopener"><span class="art"><img src="img/dict.webp" alt=""></span><span class="body"><span class="t">202505新增詞條</span><span class="s">2025年5月・299 則</span></span><span class="go"></span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/new-202604.html" target="_blank" rel="noopener"><span class="art"><img src="img/dict.webp" alt=""></span><span class="body"><span class="t">202604新增詞條</span><span class="s">2026年4月・159 則</span></span><span class="go"></span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/speak/proverb-202604.html" target="_blank" rel="noopener"><span class="art"><img src="img/proverb.webp" alt=""></span><span class="body"><span class="t">202604新增俗諺</span><span class="s">2026年4月・40 則</span></span><span class="go"></span></a>
     </div>
   </section>
   <section class="cat" id="read">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z"/><path d="M21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z"/></svg></span>閱讀練習<span class="n">1 組・209 題</span></h2>
+    <h2><span class="pic"><img src="img/read.webp" alt=""></span>閱讀練習<span class="n">1 組・209 題</span></h2>
     <div class="list">
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/read/cert-b-1.html" target="_blank" rel="noopener"><span class="t">歷屆認證B卷題庫</span><span class="s">四選一・209 題</span><span class="go">→</span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/read/cert-b-1.html" target="_blank" rel="noopener"><span class="art"><img src="img/cert.webp" alt=""></span><span class="body"><span class="t">歷屆認證B卷題庫</span><span class="s">四選一・209 題</span></span><span class="go"></span></a>
     </div>
   </section>
   <section class="cat" id="listen">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-2.5 4-3.5 5.5S13 18 10.5 19.5 6 19 6 17"/><path d="M10 9a2 2 0 0 1 4 0c0 1.2-1 1.6-1.6 2.3"/></svg></span>聽力練習</h2>
+    <h2><span class="pic"><img src="img/listen.webp" alt=""></span>聽力練習</h2>
     <div class="soon">Coming Soon</div>
   </section>
   <section class="cat" id="spell">
-    <h2><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7 14h10"/></svg></span>拼寫練習<span class="n">2 組・848 詞</span></h2>
+    <h2><span class="pic"><img src="img/spell.webp" alt=""></span>拼寫練習<span class="n">2 組・848 詞</span></h2>
     <div class="badge-row"><span class="badge"><span class="ph">支援自動調符，</span><span class="ph">無須安裝台語輸入法</span></span></div>
     <div class="list">
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/spell/c1-1.html" target="_blank" rel="noopener"><span class="t">C1詞庫1</span><span class="s">序號 001–442・442 詞</span><span class="go">→</span></a>
-      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/spell/c1-2.html" target="_blank" rel="noopener"><span class="t">C1詞庫2</span><span class="s">序號 443–848・406 詞</span><span class="go">→</span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/spell/c1-1.html" target="_blank" rel="noopener"><span class="art"><img src="img/cards.webp" alt=""></span><span class="body"><span class="t">C1詞庫1</span><span class="s">序號 001–442・442 詞</span></span><span class="go"></span></a>
+      <a class="card" href="https://cyril-mingdao.github.io/advanced-practice/spell/c1-2.html" target="_blank" rel="noopener"><span class="art"><img src="img/cards.webp" alt=""></span><span class="body"><span class="t">C1詞庫2</span><span class="s">序號 443–848・406 詞</span></span><span class="go"></span></a>
     </div>
-    <div class="ime"><span class="lb">台語輸入法安裝</span><a href="http://language.moe.gov.tw/sujip/EduTaigi-v1.3.2.0.zip" target="_blank" rel="noopener">Windows</a><a href="http://language.moe.gov.tw/sujip/TaiwaneseTaigi-1.6.1.147.dmg" target="_blank" rel="noopener">MAC</a><a href="http://language.moe.gov.tw/sujip/tlim2.tar.gz" target="_blank" rel="noopener">Linux</a><a href="https://play.google.com/store/apps/details?id=tw.moe.taiwanese.taigi&hl=zh_TW" target="_blank" rel="noopener">Android</a><a href="https://apps.apple.com/tw/app/%E5%8F%B0%E8%AA%9E%E8%BC%B8%E5%85%A5%E6%B3%95/id6758265944" target="_blank" rel="noopener">iPhone</a></div>
+    <div class="ime"><span class="pic"><img src="img/ime.webp" alt=""></span><span class="lb">台語輸入法安裝</span><a href="http://language.moe.gov.tw/sujip/EduTaigi-v1.3.2.0.zip" target="_blank" rel="noopener">Windows</a><a href="http://language.moe.gov.tw/sujip/TaiwaneseTaigi-1.6.1.147.dmg" target="_blank" rel="noopener">MAC</a><a href="http://language.moe.gov.tw/sujip/tlim2.tar.gz" target="_blank" rel="noopener">Linux</a><a href="https://play.google.com/store/apps/details?id=tw.moe.taiwanese.taigi&hl=zh_TW" target="_blank" rel="noopener">Android</a><a href="https://apps.apple.com/tw/app/%E5%8F%B0%E8%AA%9E%E8%BC%B8%E5%85%A5%E6%B3%95/id6758265944" target="_blank" rel="noopener">iPhone</a></div>
   </section>
   </div>
   <footer>
